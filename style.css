@@ -1,0 +1,32 @@
+/* 盤の扉を開けた所。上から LAN ケーブルと VVF ケーブルが下りてきて、それぞれのアプリにつながる */
+:root{--steel:#d5dadb;--plate:#f5f7f7;--ink:#1c2529;--sub:#4b585e;--lan:#1668b5;--vvf:#8d9699}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--steel);color:var(--ink);font:500 16px/1.75 "Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
+header,main,footer{max-width:680px;margin:0 auto;padding-inline:20px}
+header{padding-block:44px 30px}
+h1{font-size:clamp(30px,8.6vw,46px);line-height:1.3;font-weight:800;letter-spacing:-.01em}
+main{position:relative}
+.run{position:relative;padding-left:46px;padding-bottom:28px}
+.wire{position:absolute;left:0;top:0;width:46px;height:100%;pointer-events:none}
+.wire i{position:absolute;display:block}
+/* 縦に下りる線 + 右へ曲がってアイコンの高さで板に入る線 */
+.wire i:first-child{left:8px;top:-34px;width:42px;height:146px;border-left:12px solid var(--c);border-bottom:12px solid var(--c);border-bottom-left-radius:26px}
+.ccna{--c:var(--lan)}.denko{--c:var(--vvf)}
+/* LAN: 透明なコネクタ */
+.ccna .wire i:last-child{left:34px;top:93px;width:18px;height:26px;background:#e9eff2;border:2px solid #9fb0b8;border-radius:3px 0 0 3px;z-index:1}
+/* VVF: 被覆をむいた黒と白の心線 */
+.denko .wire i:last-child{left:32px;top:98px;width:20px;height:16px;background:linear-gradient(#20262a 0 7px,var(--steel) 7px 9px,#fff 9px 16px);z-index:1}
+.run>a{display:block;position:relative;background:var(--plate);color:inherit;text-decoration:none;padding:20px 20px 22px;border-radius:4px;border-top:3px solid var(--c)}
+h2{font-size:22px;line-height:1.3;font-weight:800;margin-bottom:14px}
+.head{display:flex;gap:16px;align-items:center}
+.head img{width:88px;height:88px;border-radius:20px;flex:none}
+h3{font-size:15px;line-height:1.5;font-weight:700;margin-bottom:8px}
+.get{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:14px;line-height:1;padding:13px 14px;border-radius:999px;white-space:nowrap}
+.run p{margin-top:16px}
+.run ul{list-style:none;margin-top:10px;color:var(--sub);font-size:15px;line-height:1.6}
+.run li{padding-left:16px;position:relative;margin-top:6px}
+.run li:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--c)}
+.run>a:focus-visible,footer a:focus-visible{outline:3px solid var(--lan);outline-offset:3px}
+@media(hover:hover){.run>a:hover .get{background:var(--lan)}}
+footer{padding-block:18px 48px;font-size:13px;color:var(--sub)}
+footer p{margin-top:8px}footer a{color:inherit}
