@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://githabkonan.github.io/haisen/img/og_denko.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icons/denko.jpg">
-<link rel="stylesheet" href="../style.css?v=1568239c">
+<link rel="stylesheet" href="../style.css?v=adf41cd5">
 </head>
 <body>
 <header class="bar"><img src="../icons/denko.jpg" width="180" height="180" alt=""><h1>電工ライフ 電気工事士の道筋と学科・技能</h1><a class="buy" href="https://apps.apple.com/jp/app/id6846133897?pt=128934847&amp;ct=haisen&amp;mt=8">入手</a></header>
@@ -58,6 +58,17 @@
 </section>
 </main>
 
+<section class="req" id="request">
+<h2>アプリをリクエスト</h2>
+<form action="https://docs.google.com/forms/d/e/1FAIpQLScuKYQjCgAeCd-PC_7shTxRS9iTrOtz2ph2Z1EiPUkI6GjRYQ/formResponse" method="post" data-page="電工ライフ">
+<label for="want">ほしいアプリを教えてください。</label>
+<textarea id="want" name="entry.582426732" rows="4" maxlength="1000" required></textarea>
+<input type="hidden" name="entry.476704497" value="電工ライフ">
+<p class="note">開発元に直接届きます。返信はできないので、名前や連絡先は書かないでください。</p>
+<button type="submit">リクエストを送る</button>
+<p class="done" role="status"></p>
+</form>
+</section>
 <footer>
 <p>このアプリの開発元のページです。電気技術者試験センターとは関係ありません。</p>
 <a href="mailto:konakonan822@gmail.com">お問い合わせ</a>
@@ -66,6 +77,13 @@
 /* 流入元をキャンペーン名に渡す: ?f=th(Threads)など */
 (function(){var f=(new URLSearchParams(location.search).get('f')||'').replace(/[^a-z0-9]/g,'').slice(0,8);
 if(f)document.querySelectorAll('a[href*="ct=haisen"]').forEach(function(a){a.href=a.href.replace('ct=haisen','ct=haisen_'+f)});})();
+/* アプリのリクエスト: Google フォーム(業務アカウント)へ送る。どのページ・どの媒体から来たかも付ける */
+(function(){var q=document.querySelector('.req form');if(!q)return;var b=q.querySelector('button'),d=q.querySelector('.done'),w=q.querySelector('textarea'),
+f=(new URLSearchParams(location.search).get('f')||'').replace(/[^a-z0-9]/g,'').slice(0,8);
+if(f)q.querySelector('[type=hidden]').value=q.dataset.page+' / '+f;
+q.addEventListener('submit',function(e){e.preventDefault();if(!w.value.trim()){d.textContent='ほしいアプリを書いてください。';w.focus();return}
+b.disabled=true;d.textContent='送っています。';
+fetch(q.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(q))}).then(function(){w.value='';d.textContent='送りました。ありがとうございます。'},function(){d.textContent='送れませんでした。電波の良い所で、もう一度お試しください。'}).then(function(){b.disabled=false})})})();
 </script>
 </body>
 </html>

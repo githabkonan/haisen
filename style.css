@@ -35,3 +35,11 @@ footer{padding:44px 20px 52px;font-size:12px;color:#666}
 footer a{color:inherit;display:inline-block;padding-block:8px}
 a:focus-visible,summary:focus-visible,.photos:focus-visible{outline:3px solid #2a6fd6;outline-offset:2px}
 @media(min-width:800px){.bar{padding-inline:max(20px,calc(50% - 320px))}.goods{display:flex;gap:36px;align-items:center}.goods>img{width:250px;margin:0;flex:none}.photos{overflow:visible;gap:20px}figure{flex:1;width:auto}h2{font-size:29px}}
+.req{max-width:680px;margin-inline:auto;padding:56px 20px 0}
+.req label{display:block;margin-top:14px}
+.req textarea{display:block;width:100%;margin-top:10px;padding:13px;font:inherit;color:#111;background:#fff;border:1px solid #767676;border-radius:8px;resize:vertical}
+.req .note{font-size:14px;line-height:1.75;color:#444;margin-top:10px}
+.req button{display:block;width:100%;margin-top:16px;border:0;cursor:pointer;background:#111;color:#fff;font:600 17px/1 "Hiragino Sans","Noto Sans JP",sans-serif;padding:19px 18px;border-radius:8px}
+.req button:disabled{opacity:.5}
+.req .done{margin-top:12px;min-height:1.85em}
+.req textarea:focus-visible,.req button:focus-visible{outline:3px solid #2a6fd6;outline-offset:2px}
