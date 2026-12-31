@@ -5,10 +5,10 @@ import json, html, os, re, hashlib, urllib.request, datetime
 D = os.path.dirname(os.path.abspath(__file__)); rd = lambda p: open(f"{D}/{p}", encoding="utf-8").read()
 # 文面は日付で切り替わる(毎日 daily.yml が作り直す)。本文の <!--if a b-->…<!--end--> は、その時期だけ残る。TODAY=2027-02-03 で先の日の見え方を試せる
 TODAY = os.environ.get("TODAY") or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
-CC = "a" if TODAY <= "2027-01-27" else "b" if TODAY <= "2027-02-02" else "c"  # v1.1 は 2/2 まで。落ちた翌日から5日は受け直せない
+CC = "a" if TODAY <= "2027-02-02" else "b"  # v2.0 は 2/3 から
 DE = "a" if TODAY <= "2027-07-18" else "b"  # 令和9年度上期の技能試験は 7/17・18
 PAGES = [
- dict(KEY="ccna", id=6808085723, out="index.html", ROOT="", OG="og.jpg", TITLE="CCNA試験対策 200-301", PH=CC, DESC="CCNAの本文と問題が入ったiPhoneアプリ。2月3日からの新しい出題範囲にも対応。", ORG="このアプリの開発元のページです。Cisco Systems, Inc. とは関係ありません。CCNA は同社の登録商標です。"),
+ dict(KEY="ccna", id=6808085723, out="index.html", ROOT="", OG="og.jpg", TITLE="CCNA試験対策 200-301（v2.0対応）", PH=CC, DESC="新しいCCNA（v2.0）の29項目すべてに章があるiPhoneアプリ。", ORG="このアプリの開発元のページです。Cisco Systems, Inc. とは関係ありません。CCNA は同社の登録商標です。"),
  dict(KEY="denko", id=6846133897, out="denko/index.html", ROOT="../", OG="og_denko.jpg", TITLE="電工ライフ", PH=DE, DESC="第二種電気工事士の学科と技能を練習できるiPhoneアプリ。第一種と施工管理技士までの道筋つき。", ORG="このアプリの開発元のページです。電気技術者試験センターとは関係ありません。"),
 ]
 live = {r["trackId"]: r for r in json.load(urllib.request.urlopen("https://itunes.apple.com/lookup?country=jp&id=" + ",".join(str(p["id"]) for p in PAGES), timeout=30))["results"]}

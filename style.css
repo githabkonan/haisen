@@ -15,7 +15,13 @@ h2{font-size:25px;line-height:1.5;font-weight:700;word-break:auto-phrase;text-wr
 table{width:100%;margin-top:22px;border-collapse:collapse;font-size:16px;line-height:1.5}
 th,td{padding:12px 4px;border-bottom:1px solid #ddd;text-align:left;font-weight:400}
 th{font-size:13px;color:#555}
-.hit td{font-weight:700;color:#b3140f}
+.new{margin:18px 0 0;padding:0 0 0 1.2em}
+.new li{padding:3px 0}
+details{padding:36px 20px 0}
+summary{cursor:pointer;font-weight:600;padding:15px 0;border-block:1px solid #ddd}
+details table{font-size:14px}details td:last-child{width:36%}
+details .note{font-size:13px;color:#555;margin-top:12px}
+.area th{font-size:14px;font-weight:700;color:#111;padding-top:24px}
 .goods{padding:56px 20px 0}
 .goods>img{width:min(74vw,300px);margin:0 auto 28px;border:1px solid #cfcfcf;border-radius:20px}
 .goods .buy{margin-top:26px}
@@ -26,5 +32,5 @@ figure img{width:100%;border:1px solid #cfcfcf;border-radius:16px}
 figcaption{font-size:14px;line-height:1.65;padding-top:10px}
 footer{padding:44px 20px 52px;font-size:12px;color:#666}
 footer a{color:inherit;display:inline-block;padding-block:8px}
-a:focus-visible,.photos:focus-visible{outline:3px solid #2a6fd6;outline-offset:2px}
+a:focus-visible,summary:focus-visible,.photos:focus-visible{outline:3px solid #2a6fd6;outline-offset:2px}
 @media(min-width:800px){.bar{padding-inline:max(20px,calc(50% - 320px))}.goods{display:flex;gap:36px;align-items:center}.goods>img{width:250px;margin:0;flex:none}.photos{overflow:visible;gap:20px}figure{flex:1;width:auto}h2{font-size:29px}}
