@@ -4,7 +4,7 @@
 body{background:var(--steel);color:var(--ink);font:500 16px/1.75 "Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
 header,main,footer{max-width:680px;margin:0 auto;padding-inline:20px}
 header{padding-block:44px 30px}
-h1{font-size:clamp(30px,8.6vw,46px);line-height:1.3;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(28px,8.4vw,44px);line-height:1.3;font-weight:800;letter-spacing:-.01em}
 main{position:relative}
 .run{position:relative;padding-left:46px;padding-bottom:28px}
 .wire{position:absolute;left:0;top:0;width:46px;height:100%;pointer-events:none}
