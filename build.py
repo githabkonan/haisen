@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """CCNA のページ(index.html = kazuya89318 用)と電気工事士のページ(denko/index.html = denkoulife 用)を作る。python3 build.py
 本文は pages/。名前は App Store の実データから取る。値段の数字は出さない(konan 2026-12-30)。1本でも取れなければ何も書かずに止まる。"""
-import json, html, os, re, hashlib, urllib.request
+import json, html, os, re, hashlib, urllib.request, datetime
 D = os.path.dirname(os.path.abspath(__file__)); rd = lambda p: open(f"{D}/{p}", encoding="utf-8").read()
+# 文面は日付で切り替わる(毎日 daily.yml が作り直す)。本文の <!--if a b-->…<!--end--> は、その時期だけ残る。TODAY=2027-02-03 で先の日の見え方を試せる
+TODAY = os.environ.get("TODAY") or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
+CC = "a" if TODAY <= "2027-01-27" else "b" if TODAY <= "2027-02-02" else "c"  # v1.1 は 2/2 まで。落ちた翌日から5日は受け直せない
+DE = "a" if TODAY <= "2027-07-18" else "b"  # 令和9年度上期の技能試験は 7/17・18
 PAGES = [
- dict(KEY="ccna", id=6808085723, out="index.html", ROOT="", OG="og.jpg", TITLE="CCNA試験対策 200-301", DESC="v1.1と、2月3日からのv2.0に対応。", ORG="このアプリの開発元のページです。Cisco Systems, Inc. とは関係ありません。CCNA は同社の登録商標です。"),
- dict(KEY="denko", id=6846133897, out="denko/index.html", ROOT="../", OG="og_denko.jpg", TITLE="電工ライフ", DESC="第二種・第一種電気工事士、電気工事施工管理技士。", ORG="このアプリの開発元のページです。電気技術者試験センターとは関係ありません。"),
+ dict(KEY="ccna", id=6808085723, out="index.html", ROOT="", OG="og.jpg", TITLE="CCNA試験対策 200-301", PH=CC, DESC={"a": "1月28日に落ちると、次は別の範囲で受け直しです。", "b": "今日落ちると、次は別の範囲で受け直しです。", "c": "1月までの教材だけでは、今のCCNAに足りません。"}[CC], ORG="このアプリの開発元のページです。Cisco Systems, Inc. とは関係ありません。CCNA は同社の登録商標です。"),
+ dict(KEY="denko", id=6846133897, out="denko/index.html", ROOT="../", OG="og_denko.jpg", TITLE="電工ライフ", PH=DE, DESC="心線が5mm出ているだけで、技能試験は不合格です。", ORG="このアプリの開発元のページです。電気技術者試験センターとは関係ありません。"),
 ]
 live = {r["trackId"]: r for r in json.load(urllib.request.urlopen("https://itunes.apple.com/lookup?country=jp&id=" + ",".join(str(p["id"]) for p in PAGES), timeout=30))["results"]}
 miss = [p["KEY"] for p in PAGES if p["id"] not in live]
@@ -15,7 +19,7 @@ for p in PAGES:
     r = live[p["id"]]
     v = dict(p, NAME=html.escape(r["trackName"]).replace("200-301", "200\u2011301"), VER=hashlib.md5(rd("style.css").encode()).hexdigest()[:8],
              URL=f"https://apps.apple.com/jp/app/id{p['id']}?pt=128934847&amp;ct=haisen&amp;mt=8")
-    t = T.replace("{{BODY}}", rd(f"pages/{p['KEY']}.html"))
+    t = T.replace("{{BODY}}", re.sub(r"<!--if ([a-z ]+)-->\n?(.*?)<!--end-->\n?", lambda m: m[2] if p["PH"] in m[1].split() else "", rd(f"pages/{p['KEY']}.html"), flags=re.S))
     for k, x in v.items(): t = t.replace("{{" + k + "}}", str(x))
     assert "{{" not in t, re.findall(r"{{\w+", t)
     done.append((p["out"], t))

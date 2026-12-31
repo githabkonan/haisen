@@ -10,3 +10,15 @@ for k,(d,fs) in SETS.items():
     og=Image.new('RGB',(1200,630),'#e4e4e2')
     for i,im in enumerate(ims[:3]): t=im.resize((340,737),Image.LANCZOS); og.paste(t.crop((0,0,340,590)),(60+i*370,40))
     og.save(O+{'c':'og.jpg','d':'og_denko.jpg'}[k],quality=88)
+
+# 電工ページの先頭の図: アプリの欠陥さがし D01 を切り抜き、出ている心線の長さを赤で示す(判断基準 6-2ロ)
+from PIL import Image as _I, ImageDraw as _D, ImageFont as _F
+import os as _o
+_g = _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "img")
+_m = _I.open(f"{_g}/d1.webp").convert("RGB").crop((34, 450, 746, 956)).resize((1068, 759), _I.LANCZOS); _d = _D.Draw(_m); _r = (190, 24, 18)
+_d.rectangle((740, 60, 990, 140), fill=_m.getpixel((60, 60)))
+_y0, _y1, _x = 63, 212, 430
+for _y in (_y0, _y1): _d.line((_x - 28, _y, 505, _y), fill=_r, width=4)
+_d.line((_x, _y0, _x, _y1), fill=_r, width=5)
+_d.text((_x - 40, (_y0 + _y1) // 2), "5mm以上", font=_F.truetype("/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc", 52), fill=_r, anchor="rm")
+_m.save(f"{_g}/d1_5mm.webp", quality=90)
