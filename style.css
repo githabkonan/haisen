@@ -21,6 +21,7 @@ details{padding:36px 20px 0}
 summary{cursor:pointer;font-weight:600;padding:15px 0;border-block:1px solid #ddd}
 details table{font-size:14px}details td:last-child{width:36%}
 details .note{font-size:13px;color:#555;margin-top:12px}
+td span{white-space:nowrap}
 .area th{font-size:14px;font-weight:700;color:#111;padding-top:24px}
 .goods{padding:56px 20px 0}
 .goods>img{width:min(74vw,300px);margin:0 auto 28px;border:1px solid #cfcfcf;border-radius:20px}
