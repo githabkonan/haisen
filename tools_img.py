@@ -2,14 +2,11 @@
 import os
 from PIL import Image
 H=os.path.expanduser('~'); O=os.path.dirname(os.path.abspath(__file__))+'/img/'
-C=H+'/ccna-app/store-assets/raw_130/'; D=H+'/denkolife-app/shots/'; S=H+'/denkolife-app/store-assets/screenshots/'
-def put(src,out,box=None,w=1000):
-    im=Image.open(src).convert('RGB')
-    if box: im=im.crop(box)
-    im=im.resize((w,round(im.height*w/im.width)),Image.LANCZOS); im.save(O+out,quality=86,method=6); print(out,im.size,os.path.getsize(O+out)//1024,'KB')
-put(C+'01_home.png','c_home.webp',w=780); put(C+'05_quiz.png','c_quiz.webp',w=780)
-put(C+'02_v20ch.png','c1.webp',(0,385,1320,1850)); put(C+'05_quiz.png','c2.webp',(0,1035,1320,2290))
-put(C+'06_drill.png','c3.webp',(0,385,1320,1915)); put(C+'04_read.png','c4.webp',(0,858,1320,1990)); put(C+'07_search.png','c5.webp',(0,380,1320,1790))
-put(D+'02_home.png','d_home.webp',w=780); put(D+'05_wiring.png','d_wiring.webp',w=780)
-# 電工の元画像は幅1206
-put(D+'05_wiring.png','d1.webp',(0,355,1206,1826)); put(S+'03.png','d2.webp',(150,820,1170,2345)); put(D+'04_study.png','d3.webp',(0,355,1206,1150)); put(D+'07_step.png','d4.webp',(0,365,1206,2365))
+SETS={'c':(H+'/ccna-app/store-assets/raw_130/',['01_home','05_quiz','06_drill','02_v20ch','04_read']),'d':(H+'/denkolife-app/shots/',['06_defect','05_wiring','07_step','04_study'])}
+for k,(d,fs) in SETS.items():
+    ims=[]
+    for i,f in enumerate(fs,1):
+        im=Image.open(d+f+'.png').convert('RGB'); im=im.resize((780,round(im.height*780/im.width)),Image.LANCZOS).crop((0,0,780,1690)); im.save(f'{O}{k}{i}.webp',quality=86,method=6); ims.append(im)
+    og=Image.new('RGB',(1200,630),'#e4e4e2')
+    for i,im in enumerate(ims[:3]): t=im.resize((340,737),Image.LANCZOS); og.paste(t.crop((0,0,340,590)),(60+i*370,40))
+    og.save(O+{'c':'og.jpg','d':'og_denko.jpg'}[k],quality=88)

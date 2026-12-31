@@ -5,33 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{{TITLE}}</title>
 <meta name="description" content="{{DESC}}">
-<meta name="theme-color" content="{{THEME}}">
 <meta property="og:title" content="{{TITLE}}">
 <meta property="og:description" content="{{DESC}}">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://githabkonan.github.io/haisen/img/{{OG}}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{ROOT}}icons/{{KEY}}.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{FONT}}&display=swap">
 <link rel="stylesheet" href="{{ROOT}}style.css?v={{VER}}">
 </head>
-<body class="{{KEY}}">
+<body>
 {{BODY}}
 <footer>
- <p>紹介しているアプリの開発元が運営しています。{{ORG}}の公式アプリではありません。試験の日程や出題範囲は、必ず公式の案内で確認してください。</p>
- <p>{{TM}}App Store は Apple Inc. のサービスマークです。</p>
- <p><a href="mailto:konakonan822@gmail.com">お問い合わせ（メール）</a></p>
+<p>{{ORG}}</p>
+<a href="mailto:konakonan822@gmail.com">お問い合わせ</a>
 </footer>
-<div class="bar" inert><img src="{{ROOT}}icons/{{KEY}}.jpg" width="44" height="44" alt=""><b>{{SHORT}}</b><a class="buy" href="{{URL}}">App Storeで入手</a></div>
 <script>
 /* 流入元をキャンペーン名に渡す: ?f=th(Threads)など */
 (function(){var f=(new URLSearchParams(location.search).get('f')||'').replace(/[^a-z0-9]/g,'').slice(0,8);
-if(f)document.querySelectorAll('a[href*="ct=haisen"]').forEach(function(a){a.href=a.href.replace('ct=haisen','ct=haisen_'+f)});
-/* 本文の入手ボタンが画面に無い間だけ、下に固定のボタンを出す */
-var bar=document.querySelector('.bar'),on=new Set();if(!('IntersectionObserver' in window))return;
-var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?on.add(e.target):on.delete(e.target)});bar.classList.toggle('show',!on.size);bar.inert=!!on.size});
-document.querySelectorAll('main .buy').forEach(function(b){io.observe(b)})})();
+if(f)document.querySelectorAll('a[href*="ct=haisen"]').forEach(function(a){a.href=a.href.replace('ct=haisen','ct=haisen_'+f)});})();
 </script>
 </body>
 </html>
