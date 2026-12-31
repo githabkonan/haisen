@@ -8,8 +8,8 @@ TODAY = os.environ.get("TODAY") or datetime.datetime.now(datetime.timezone(datet
 CC = "a" if TODAY <= "2027-01-27" else "b" if TODAY <= "2027-02-02" else "c"  # v1.1 は 2/2 まで。落ちた翌日から5日は受け直せない
 DE = "a" if TODAY <= "2027-07-18" else "b"  # 令和9年度上期の技能試験は 7/17・18
 PAGES = [
- dict(KEY="ccna", id=6808085723, out="index.html", ROOT="", OG="og.jpg", TITLE="CCNA試験対策 200-301", PH=CC, DESC={"a": "1月28日に落ちると、次は別の範囲で受け直しです。", "b": "今日落ちると、次は別の範囲で受け直しです。", "c": "1月までの教材だけでは、今のCCNAに足りません。"}[CC], ORG="このアプリの開発元のページです。Cisco Systems, Inc. とは関係ありません。CCNA は同社の登録商標です。"),
- dict(KEY="denko", id=6846133897, out="denko/index.html", ROOT="../", OG="og_denko.jpg", TITLE="電工ライフ", PH=DE, DESC="心線が5mm出ているだけで、技能試験は不合格です。", ORG="このアプリの開発元のページです。電気技術者試験センターとは関係ありません。"),
+ dict(KEY="ccna", id=6808085723, out="index.html", ROOT="", OG="og.jpg", TITLE="CCNA試験対策 200-301", PH=CC, DESC="CCNAの本文と問題が入ったiPhoneアプリ。2月3日からの新しい出題範囲にも対応。", ORG="このアプリの開発元のページです。Cisco Systems, Inc. とは関係ありません。CCNA は同社の登録商標です。"),
+ dict(KEY="denko", id=6846133897, out="denko/index.html", ROOT="../", OG="og_denko.jpg", TITLE="電工ライフ", PH=DE, DESC="第二種電気工事士の学科と技能を練習できるiPhoneアプリ。第一種と施工管理技士までの道筋つき。", ORG="このアプリの開発元のページです。電気技術者試験センターとは関係ありません。"),
 ]
 live = {r["trackId"]: r for r in json.load(urllib.request.urlopen("https://itunes.apple.com/lookup?country=jp&id=" + ",".join(str(p["id"]) for p in PAGES), timeout=30))["results"]}
 miss = [p["KEY"] for p in PAGES if p["id"] not in live]

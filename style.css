@@ -11,7 +11,7 @@ h1{flex:1;font-size:13px;line-height:1.4;font-weight:600;word-break:auto-phrase}
 h2{font-size:25px;line-height:1.5;font-weight:700;word-break:auto-phrase;text-wrap:pretty}
 .talk{padding:32px 20px 0}
 .talk p,.goods p{margin-top:18px}
-.fig{width:100%;border:1px solid #cfcfcf;border-radius:8px;margin-bottom:24px}
+.fig{width:100%;border:1px solid #cfcfcf;border-radius:8px;margin-top:22px}
 table{width:100%;margin-top:22px;border-collapse:collapse;font-size:16px;line-height:1.5}
 th,td{padding:12px 4px;border-bottom:1px solid #ddd;text-align:left;font-weight:400}
 th{font-size:13px;color:#555}
