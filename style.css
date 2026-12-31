@@ -30,3 +30,6 @@ h3{font-size:15px;line-height:1.5;font-weight:700;margin-bottom:8px}
 @media(hover:hover){.run>a:hover .get{background:var(--lan)}}
 footer{padding-block:18px 48px;font-size:13px;color:var(--sub)}
 footer p{margin-top:8px}footer a{color:inherit}
+h2{word-break:keep-all;overflow-wrap:anywhere}
+/* 電工は見出しが2行になる幅では、線の入口もアイコンの高さまで下げる */
+@media(max-width:480px){.denko .wire i:first-child{height:175px}.denko .wire i:last-child{top:127px}}

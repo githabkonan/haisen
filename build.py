@@ -18,7 +18,7 @@ def item(a):
 T = open(f"{D}/template.html", encoding="utf-8").read(); by = {a["key"]: a for a in apps}
 PAGES = [
  dict(key="ccna", out="index.html", ROOT="", PATH="", OG="og.jpg", TITLE="CCNA対策アプリ", DESC="CCNA 200-301 の試験対策アプリ。", ORG="Cisco Systems, Inc. ", TM="CCNA は Cisco Systems, Inc. の登録商標です。"),
- dict(key="denko", out="denko/index.html", ROOT="../", PATH="denko/", OG="og_denko.jpg", TITLE="電気工事士のアプリ", DESC="第二種電気工事士の学科・技能の対策アプリ。", ORG="一般財団法人 電気技術者試験センター", TM=""),
+ dict(key="denko", out="denko/index.html", ROOT="../", PATH="denko/", OG="og_denko.jpg", TITLE="電気工事士のアプリ", DESC="第二種電気工事士から第一種、電気工事施工管理技士までの道筋と、第二種の学科・技能の練習。", ORG="一般財団法人 電気技術者試験センター", TM=""),
 ]
 os.makedirs(f"{D}/denko", exist_ok=True)
 for p in PAGES:
