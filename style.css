@@ -1,35 +1,81 @@
-/* 盤の扉を開けた所。上から LAN ケーブルと VVF ケーブルが下りてきて、それぞれのアプリにつながる */
-:root{--steel:#d5dadb;--plate:#f5f7f7;--ink:#1c2529;--sub:#4b585e;--lan:#1668b5;--vvf:#8d9699}
+/* 商品の画面が主役の売り場。色と書体はアプリ本体から取る。CCNA=えんじと生成りの本 / 電工=紺と銅の図面 */
+.ccna{--field:#7c2d22;--paper:#fbf8f1;--shelf:#e9e0cd;--ink:#241f18;--sub:#63594a;--line:#d5c8ac;--key:#8f3528;--btn:#fbf6ea;--btnink:#5e1f16;--head:"Shippori Mincho B1","Hiragino Mincho ProN",serif;--hw:700}
+.denko{--field:#17212b;--paper:#f6f7f5;--shelf:#dfe4e2;--ink:#17212b;--sub:#53606a;--line:#c5cdcb;--key:#b5651d;--btn:#b9621a;--btnink:#fff;--head:"IBM Plex Sans JP","Hiragino Sans",sans-serif;--hw:700}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--steel);color:var(--ink);font:500 16px/1.75 "Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
-header,main,footer{max-width:680px;margin:0 auto;padding-inline:20px}
-header{padding-block:44px 30px}
-h1{font-size:clamp(28px,8.4vw,44px);line-height:1.3;font-weight:800;letter-spacing:-.01em}
-main{position:relative}
-.run{position:relative;padding-left:46px;padding-bottom:28px}
-.wire{position:absolute;left:0;top:0;width:46px;height:100%;pointer-events:none}
-.wire i{position:absolute;display:block}
-/* 縦に下りる線 + 右へ曲がってアイコンの高さで板に入る線 */
-.wire i:first-child{left:8px;top:-34px;width:42px;height:146px;border-left:12px solid var(--c);border-bottom:12px solid var(--c);border-bottom-left-radius:26px}
-.ccna{--c:var(--lan)}.denko{--c:var(--vvf)}
-/* LAN: 透明なコネクタ */
-.ccna .wire i:last-child{left:34px;top:93px;width:18px;height:26px;background:#e9eff2;border:2px solid #9fb0b8;border-radius:3px 0 0 3px;z-index:1}
-/* VVF: 被覆をむいた黒と白の心線 */
-.denko .wire i:last-child{left:32px;top:98px;width:20px;height:16px;background:linear-gradient(#20262a 0 7px,var(--steel) 7px 9px,#fff 9px 16px);z-index:1}
-.run>a{display:block;position:relative;background:var(--plate);color:inherit;text-decoration:none;padding:20px 20px 22px;border-radius:4px;border-top:3px solid var(--c)}
-h2{font-size:22px;line-height:1.3;font-weight:800;margin-bottom:14px}
-.head{display:flex;gap:16px;align-items:center}
-.head img{width:88px;height:88px;border-radius:20px;flex:none}
-h3{font-size:15px;line-height:1.5;font-weight:700;margin-bottom:8px}
-.get{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:14px;line-height:1;padding:13px 14px;border-radius:999px;white-space:nowrap}
-.run p{margin-top:16px}
-.run ul{list-style:none;margin-top:10px;color:var(--sub);font-size:15px;line-height:1.6}
-.run li{padding-left:16px;position:relative;margin-top:6px}
-.run li:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--c)}
-.run>a:focus-visible,footer a:focus-visible{outline:3px solid var(--lan);outline-offset:3px}
-@media(hover:hover){.run>a:hover .get{background:var(--lan)}}
-footer{padding-block:18px 48px;font-size:13px;color:var(--sub)}
-footer p{margin-top:8px}footer a{color:inherit}
-h2{word-break:keep-all;overflow-wrap:anywhere}
-/* 電工は見出しが2行になる幅では、線の入口もアイコンの高さまで下げる */
-@media(max-width:480px){.denko .wire i:first-child{height:175px}.denko .wire i:last-child{top:127px}}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.8 "Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1040px;margin-inline:auto;padding-inline:22px}
+h1,h2{font-family:var(--head);font-weight:var(--hw);line-height:1.42;text-wrap:balance;word-break:auto-phrase}
+h2{font-size:clamp(23px,6.2vw,32px)}
+.buy{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:17px;line-height:1;padding:20px 24px;border-radius:10px;background:var(--field);color:#fff;white-space:nowrap}
+.denko .buy{background:var(--btn)}
+a:focus-visible{outline:3px solid #4c93e6;outline-offset:3px}
+
+.hero{background:var(--field);color:#fff;overflow:hidden}
+.name{display:flex;align-items:center;gap:13px;font-size:14px;line-height:1.5;font-weight:600;padding-top:22px}
+.name span,.looks p,.lead,.two p,.note{word-break:auto-phrase;text-wrap:pretty}
+.name span{text-wrap:balance}
+.name img{border-radius:13px;flex:none}
+.hero h1{font-size:clamp(27px,8.9vw,54px);margin-top:20px;letter-spacing:.01em}
+.lead{margin-top:12px;font-size:15.5px;color:#ffffffd9}
+.hero .buy{background:var(--btn);color:var(--btnink);margin-top:20px}
+.phones{position:relative;height:min(118vw,600px);margin-top:34px;max-width:470px;margin-inline:auto}
+.phones img{position:absolute;border:7px solid #0c0d0f;border-radius:38px;box-shadow:0 0 0 1.5px #ffffff3d,0 26px 50px #0007}
+.phones .front{width:64%;left:0;top:0;z-index:1}
+.phones .back{width:56%;right:-5%;top:52px}
+
+.when,.route{padding-block:58px 18px}
+.two{display:grid;gap:12px;margin-top:22px}
+.two>div{border:1px solid var(--line);border-radius:10px;padding:18px 20px 20px;background:#fff}
+.two .new{background:var(--field);color:#fff;border-color:var(--field)}
+.two h3{font-size:15px;line-height:1.5}
+.ver{font-family:var(--head);font-size:40px;line-height:1.25;font-weight:700;color:var(--key)}
+.new .ver{color:#fff}
+
+.route ol{list-style:none;margin-top:24px}
+.route li{position:relative;padding:0 0 22px 44px;line-height:1.5}
+.route li:before{content:"";position:absolute;left:3px;top:1px;width:22px;height:22px;border-radius:50%;border:3px solid var(--ink);background:repeating-linear-gradient(135deg,var(--paper) 0 3px,#8b969c 3px 4px);z-index:1}
+.route li:not(:last-child):after{content:"";position:absolute;left:12px;top:20px;bottom:-3px;width:4px;background:var(--ink)}
+.route li.on:before{border-color:var(--key);background:repeating-linear-gradient(135deg,var(--paper) 0 3px,var(--key) 3px 4px)}
+.route li.on:after{background:var(--key);width:6px;left:11px}
+.route b{display:block;font-size:17px}
+.route span{font-size:14px;color:var(--sub)}
+.note{font-size:14px;color:var(--sub);line-height:1.75}
+
+.looks{padding-block:44px 20px}
+.looks section{display:grid;gap:20px;margin-bottom:58px}
+.shot{background:var(--shelf);border-radius:14px;padding:22px 22px 0;overflow:hidden}
+.shot img{width:100%;max-width:440px;margin-inline:auto;border-radius:10px 10px 0 0;box-shadow:0 10px 34px #0000002e}
+.looks p{margin-top:8px;color:var(--sub)}
+
+.spec{padding-block:10px 60px}
+.spec dl,.spec table{margin-top:18px;border-top:2px solid var(--ink);width:100%}
+.spec dl{margin-bottom:28px}
+.spec dl div{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);line-height:1.6}
+.spec dt{color:var(--sub);flex:none}.spec dd{font-weight:600;text-align:right}
+.spec table{border-collapse:collapse;line-height:1.5}
+.spec th,.spec td{padding:13px 6px;border-bottom:1px solid var(--line);text-align:center;font-weight:600}
+.spec tr>:first-child{text-align:left;font-weight:400;color:var(--sub);padding-left:0}
+.spec small{display:block;font-size:12px;font-weight:400;color:var(--sub)}
+.spec tbody td:last-child{color:var(--key)}
+.spec .note{margin:14px 0 24px}
+
+footer{max-width:1040px;margin-inline:auto;padding:26px 22px 118px;font-size:12.5px;line-height:1.75;color:var(--sub);border-top:1px solid var(--line)}
+footer p+p{margin-top:8px}footer a{color:inherit;display:inline-block;padding-block:8px}
+.bar{position:fixed;inset:auto 0 0;z-index:5;display:flex;align-items:center;gap:11px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transform:translateY(105%);transition:transform .22s}
+.bar.show{transform:none}
+.bar img{border-radius:10px}.bar b{font-size:14px;line-height:1.35;flex:1}
+.bar .buy{font-size:15px;padding:16px 17px}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+
+@media(min-width:800px){
+ .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+ .hero .buy,.spec .buy{max-width:320px}
+ .denko .hero h1{font-size:46px}
+ .name{padding-top:0}.phones{width:100%;height:620px;margin-top:56px}
+ .two{grid-template-columns:1fr 1fr}
+ .looks section{grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:76px}
+ .looks section:nth-child(even) .shot{order:2}
+ .shot{padding:36px 36px 0}
+ .bar{justify-content:center}.bar b{flex:none}
+}
