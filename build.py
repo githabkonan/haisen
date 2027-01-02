@@ -9,10 +9,10 @@ CC = "a" if TODAY <= "2027-02-02" else "b"  # v2.0 は 2/3 から
 DE = "a" if TODAY <= "2027-07-18" else "b"  # 令和9年度上期の技能試験は 7/17・18
 PAGES = [
  dict(KEY="ccna", id=6808085723, out="index.html", ROOT="", OG="og.jpg", TITLE="CCNA試験対策 200-301（v2.0対応）", PH=CC, DESC="新しいCCNA（v2.0）の29項目すべてに章があるiPhoneアプリ。", ORG="このアプリの開発元のページです。Cisco Systems, Inc. とは関係ありません。CCNA は同社の登録商標です。"),
- dict(KEY="denko", id=6846133897, out="denko/index.html", ROOT="../", OG="og_denko.jpg", TITLE="電工ライフ", PH=DE, DESC="電気工事士と電気工事施工管理技士の試験対策アプリ。第二種・第一種の学科、2級・1級の第一次検定、第二種の技能が入っています。", ORG="このアプリの開発元のページです。電気技術者試験センター、建設業振興基金とは関係ありません。"),
+ dict(KEY="denko", id=6846133897, out="denko/index.html", ROOT="../", OG="og_denko.jpg", TITLE="電工ライフ", PH=DE, DESC="電気工事士と電気工事施工管理技士の試験対策アプリ。第二種・第一種の学科、2級・1級の第一次検定、第二種の技能が入っています。", ORG="このアプリの開発元のページです。"),
  dict(KEY="gogaku", id=6791685174, id2=6793410091, out="gogaku/index.html", ROOT="../", OG="og_gogaku.jpg", TITLE="ひたすら英単語・韓国語脳トレーナー", PH="a", DESC="英単語を1画面1語でめくるアプリと、ハングルの読み方から始める韓国語アプリ。", ORG="このアプリの開発元のページです。"),
  dict(KEY="onelife", id=6823197281, out="onelife/index.html", ROOT="../", OG="og_onelife.jpg", TITLE="ワンライフ：80億分の1の人生", PH="a", DESC="どこかに生まれた1人の一生を、最初から最後まで見届けるシミュレーションゲーム。", ORG="このアプリの開発元のページです。"),
- dict(KEY="kenko", id=6782221037, id2=6803121721, out="kenko/index.html", ROOT="../", OG="og_kenko.jpg", TITLE="睡眠改善・BIO HACK", PH="a", DESC="眠りを見直すアプリと、健康年齢が分かるアプリ。", ORG="このアプリの開発元のページです。厚生労働省とは関係ありません。"),
+ dict(KEY="kenko", id=6782221037, id2=6803121721, out="kenko/index.html", ROOT="../", OG="og_kenko.jpg", TITLE="睡眠改善・BIO HACK", PH="a", DESC="眠りを見直すアプリと、健康年齢が分かるアプリ。", ORG="このアプリの開発元のページです。"),
  dict(KEY="task", id=6791684373, out="task/index.html", ROOT="../", OG="og_task.jpg", TITLE="TASK LEVELING", PH="a", DESC="やる事をゲームにするアプリ。", ORG="このアプリの開発元のページです。"),
 ]
 live = {r["trackId"]: r for r in json.load(urllib.request.urlopen("https://itunes.apple.com/lookup?country=jp&id=" + ",".join(str(p[k]) for p in PAGES for k in ("id", "id2") if k in p), timeout=30))["results"]}
