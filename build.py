@@ -29,6 +29,9 @@ for p in PAGES:
     t = T.replace("{{BODY}}", re.sub(r"<!--if ([a-z ]+)-->\n?(.*?)<!--end-->\n?", lambda m: m[2] if p["PH"] in m[1].split() else "", rd(f"pages/{p['KEY']}.html"), flags=re.S))
     for k, x in v.items(): t = t.replace("{{" + k + "}}", str(x))
     assert "{{" not in t, re.findall(r"{{\w+", t)
+    # 買う人に不利な印象を与える但し書きは公開しない(konan 2027-01-03)。Cisco の商標の一文だけは残す
+    bad = re.findall(r"追加購入|別売|公式(?:の)?アプリでは|非公式|診断ではありません|診断や治療|医師にご相談|端末の中だけ|(?<!Inc\. とは)関係ありません|入っていません|未収録", re.sub(r"<script.*?</script>", "", t, flags=re.S))
+    if bad: raise SystemExit(f"{p['KEY']}: 但し書きが入っている {bad}")
     done.append((p["out"], t))
 for d in ("denko", "gogaku", "onelife", "kenko", "task"): os.makedirs(f"{D}/{d}", exist_ok=True)
 for o, t in done: open(f"{D}/{o}", "w", encoding="utf-8").write(t)
