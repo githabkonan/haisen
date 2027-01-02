@@ -1,0 +1,45 @@
+/* 健康・TASK LEVELING・ワンライフ用。宝飾品のネットショップの見せ方(konan 2027-01-03): 商品を1点ずつ置く・文章で売り込まない・大見出しを置かない */
+:root{--ink:#20242e;--sub:#656b76;--line:#dcdfe3;--stage:#e9ebee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--ink);font:400 14px/2 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+img{display:block;height:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pick{display:flex;justify-content:center;gap:36px;padding:6px 20px}
+.pick a{color:inherit;text-decoration:none;font-size:13px;padding:10px 0}
+.item+.item{margin-top:96px}
+.stage{background:linear-gradient(#eff1f3,var(--stage) 62%,#dde0e4 62.2%,#eceef0);height:min(108vw,440px);display:grid;place-items:center;overflow:hidden}
+.gem{position:relative;width:184px;transform:translateY(-8px)}
+.gem img{width:100%;border-radius:22.5%}
+.gem .face{position:relative;border-radius:22.5%;overflow:hidden;box-shadow:0 1px 1px rgba(32,36,46,.25),0 22px 30px -14px rgba(32,36,46,.42)}
+.gem .face:after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%);transform:translateX(-100%);animation:gleam 1.8s .5s ease-in-out 1 both}
+.gem .under{position:absolute;top:calc(100% + 5px);left:0;transform:scaleY(-1);opacity:.28;-webkit-mask-image:linear-gradient(transparent 62%,#000);mask-image:linear-gradient(transparent 62%,#000)}
+@keyframes gleam{to{transform:translateX(100%)}}
+.info{padding:34px 28px 0;max-width:520px;margin-inline:auto}
+.name{font:400 25px/1.5 "Marcellus","Zen Old Mincho","Hiragino Mincho ProN",serif;letter-spacing:.05em;text-align:center}
+.say{text-align:center;color:var(--sub);margin-top:6px;word-break:auto-phrase;text-wrap:balance}
+.buy{display:block;margin-top:26px;background:var(--ink);color:#fff;text-decoration:none;text-align:center;font-size:14px;line-height:1;letter-spacing:.06em;padding:20px}
+.spec{margin-top:40px;border-top:1px solid var(--line)}
+.spec div{display:grid;grid-template-columns:6.5em 1fr;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.85}
+.spec dt{color:var(--sub)}
+.small{font-size:12px;line-height:1.9;color:var(--sub);margin-top:18px}
+.views{display:flex;gap:16px;overflow-x:auto;padding:44px 28px 4px;scroll-snap-type:x proximity;scroll-padding-inline:28px;scrollbar-width:none}
+.views::-webkit-scrollbar{display:none}
+.views img{width:min(56vw,220px);aspect-ratio:780/1412;object-fit:cover;object-position:top;flex:none;border-radius:14px;scroll-snap-align:start}
+.req{max-width:520px;margin:104px auto 0;padding:0 28px}
+.req h2{font:inherit;font-size:14px}
+.req label,.req .note{display:block;font-size:12px;line-height:1.9;color:var(--sub)}
+.req textarea{display:block;width:100%;margin:12px 0 8px;padding:12px;font:inherit;font-size:16px;line-height:1.7;color:inherit;background:#fff;border:1px solid #8a909b;border-radius:0;resize:vertical}
+.req button{display:block;width:100%;margin-top:16px;background:#fff;color:var(--ink);border:1px solid var(--ink);border-radius:0;font:inherit;line-height:1;padding:18px;cursor:pointer}
+.req button:disabled{opacity:.5}
+.req .done{font-size:13px;min-height:2em;margin-top:8px}
+footer{text-align:center;padding:44px 28px 56px;font-size:11px;color:var(--sub)}
+footer a{color:inherit;display:inline-block;padding-block:8px}
+a:focus-visible,textarea:focus-visible,button:focus-visible,.views:focus-visible{outline:2px solid #3d63b8;outline-offset:3px}
+@media(min-width:860px){
+ .item{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;max-width:1180px;margin-inline:auto;column-gap:72px;padding:28px 40px 0}
+ .stage{height:560px}.gem{width:236px}
+ .info{grid-column:2;grid-row:1/3;padding:36px 0 0;margin:0;width:100%;max-width:420px}
+ .name,.say{text-align:left}.name{font-size:30px}
+ .views{grid-column:1;padding:16px 0 0;flex-wrap:wrap}.views img{width:calc((100% - 32px)/3)}
+}
+@media(prefers-reduced-motion:reduce){.gem .face:after{animation:none}}

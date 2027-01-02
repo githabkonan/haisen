@@ -13,7 +13,7 @@ PAGES = [
  dict(KEY="gogaku", id=6791685174, id2=6793410091, out="gogaku/index.html", ROOT="../", OG="og_gogaku.jpg", TITLE="ひたすら英単語・韓国語脳トレーナー", PH="a", DESC="英単語を1画面1語でめくるアプリと、ハングルの読み方から始める韓国語アプリ。", ORG="このアプリの開発元のページです。"),
  dict(KEY="onelife", id=6823197281, out="onelife/index.html", ROOT="../", OG="og_onelife.jpg", TITLE="ワンライフ：80億分の1の人生", PH="a", DESC="どこかに生まれた1人の一生を、最初から最後まで見届けるシミュレーションゲーム。", ORG="このアプリの開発元のページです。"),
  dict(KEY="kenko", id=6782221037, id2=6803121721, out="kenko/index.html", ROOT="../", OG="og_kenko.jpg", TITLE="BIO HACK・睡眠改善", PH="a", DESC="生活習慣から健康年齢の目安が分かるアプリと、睡眠を毎朝記録して見直すアプリ。", ORG="このアプリの開発元のページです。厚生労働省とは関係ありません。"),
- dict(KEY="task", id=6791684373, out="task/index.html", ROOT="../", OG="og_task.jpg", TITLE="TASK LEVELING", PH="a", DESC="毎日のやる事を自分で決めて、終わらせるたびにレベルが上がるアプリ。", ORG="このアプリの開発元のページです。スポーツ庁とは関係ありません。"),
+ dict(KEY="task", id=6791684373, out="task/index.html", ROOT="../", OG="og_task.jpg", TITLE="TASK LEVELING", PH="a", DESC="毎日のやる事を自分で決めて、終わらせるたびにレベルが上がるアプリ。", ORG="このアプリの開発元のページです。"),
 ]
 live = {r["trackId"]: r for r in json.load(urllib.request.urlopen("https://itunes.apple.com/lookup?country=jp&id=" + ",".join(str(p[k]) for p in PAGES for k in ("id", "id2") if k in p), timeout=30))["results"]}
 miss = [p["KEY"] for p in PAGES if p["id"] not in live or p.get("id2", p["id"]) not in live]
@@ -21,7 +21,9 @@ if miss: raise SystemExit(f"App Store に無いアプリ: {miss}")
 T = rd("template.html"); done = []
 for p in PAGES:
     r = live[p["id"]]
-    v = dict(p, NAME=html.escape(r["trackName"]).replace("200-301", "200\u2011301"), VER=hashlib.md5(rd("style.css").encode()).hexdigest()[:8],
+    css = "shop.css" if p["KEY"] in ("kenko", "task", "onelife") else "style.css"
+    fonts = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Zen+Kaku+Gothic+New&family=Zen+Old+Mincho&display=swap">\n' if css == "shop.css" else ""
+    v = dict(p, CSS=css, FONTS=fonts, NAME=html.escape(r["trackName"]).replace("200-301", "200\u2011301"), VER=hashlib.md5(rd(css).encode()).hexdigest()[:8],
              URL=f"https://apps.apple.com/jp/app/id{p['id']}?pt=128934847&amp;ct=haisen&amp;mt=8",
              URL2=f"https://apps.apple.com/jp/app/id{p.get('id2', p['id'])}?pt=128934847&amp;ct=haisen&amp;mt=8")
     t = T.replace("{{BODY}}", re.sub(r"<!--if ([a-z ]+)-->\n?(.*?)<!--end-->\n?", lambda m: m[2] if p["PH"] in m[1].split() else "", rd(f"pages/{p['KEY']}.html"), flags=re.S))
