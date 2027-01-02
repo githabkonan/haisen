@@ -12,8 +12,8 @@ PAGES = [
  dict(KEY="denko", id=6846133897, out="denko/index.html", ROOT="../", OG="og_denko.jpg", TITLE="電工ライフ", PH=DE, DESC="電気工事士と電気工事施工管理技士の試験対策アプリ。第二種・第一種の学科、2級・1級の第一次検定、第二種の技能が入っています。", ORG="このアプリの開発元のページです。電気技術者試験センター、建設業振興基金とは関係ありません。"),
  dict(KEY="gogaku", id=6791685174, id2=6793410091, out="gogaku/index.html", ROOT="../", OG="og_gogaku.jpg", TITLE="ひたすら英単語・韓国語脳トレーナー", PH="a", DESC="英単語を1画面1語でめくるアプリと、ハングルの読み方から始める韓国語アプリ。", ORG="このアプリの開発元のページです。"),
  dict(KEY="onelife", id=6823197281, out="onelife/index.html", ROOT="../", OG="og_onelife.jpg", TITLE="ワンライフ：80億分の1の人生", PH="a", DESC="どこかに生まれた1人の一生を、最初から最後まで見届けるシミュレーションゲーム。", ORG="このアプリの開発元のページです。"),
- dict(KEY="kenko", id=6782221037, id2=6803121721, out="kenko/index.html", ROOT="../", OG="og_kenko.jpg", TITLE="BIO HACK・睡眠改善", PH="a", DESC="生活習慣から健康年齢の目安が分かるアプリと、睡眠を毎朝記録して見直すアプリ。", ORG="このアプリの開発元のページです。厚生労働省とは関係ありません。"),
- dict(KEY="task", id=6791684373, out="task/index.html", ROOT="../", OG="og_task.jpg", TITLE="TASK LEVELING", PH="a", DESC="毎日のやる事を自分で決めて、終わらせるたびにレベルが上がるアプリ。", ORG="このアプリの開発元のページです。"),
+ dict(KEY="kenko", id=6782221037, id2=6803121721, out="kenko/index.html", ROOT="../", OG="og_kenko.jpg", TITLE="睡眠改善・BIO HACK", PH="a", DESC="眠りを見直すアプリと、健康年齢が分かるアプリ。", ORG="このアプリの開発元のページです。厚生労働省とは関係ありません。"),
+ dict(KEY="task", id=6791684373, out="task/index.html", ROOT="../", OG="og_task.jpg", TITLE="TASK LEVELING", PH="a", DESC="やる事をゲームにするアプリ。", ORG="このアプリの開発元のページです。"),
 ]
 live = {r["trackId"]: r for r in json.load(urllib.request.urlopen("https://itunes.apple.com/lookup?country=jp&id=" + ",".join(str(p[k]) for p in PAGES for k in ("id", "id2") if k in p), timeout=30))["results"]}
 miss = [p["KEY"] for p in PAGES if p["id"] not in live or p.get("id2", p["id"]) not in live]

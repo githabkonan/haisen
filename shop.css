@@ -1,4 +1,4 @@
-/* 健康・TASK LEVELING・ワンライフ用。宝飾品のネットショップの見せ方(konan 2027-01-03): 商品を1点ずつ置く・文章で売り込まない・大見出しを置かない */
+/* 健康・TASK LEVELING・ワンライフ用。宝飾品のネットショップの見せ方(konan 2027-01-03): 商品を1点ずつ置く・大見出しと機能の一覧を置かない・文章は営業の順(状況→今の小さい数字→掛け算→押しつけない→一度だけ) */
 :root{--ink:#20242e;--sub:#656b76;--line:#dcdfe3;--stage:#e9ebee}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#fff;color:var(--ink);font:400 14px/2 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
@@ -17,11 +17,11 @@ img{display:block;height:auto}
 .info{padding:34px 28px 0;max-width:520px;margin-inline:auto}
 .name{font:400 25px/1.5 "Marcellus","Zen Old Mincho","Hiragino Mincho ProN",serif;letter-spacing:.05em;text-align:center}
 .say{text-align:center;color:var(--sub);margin-top:6px;word-break:auto-phrase;text-wrap:balance}
-.buy{display:block;margin-top:26px;background:var(--ink);color:#fff;text-decoration:none;text-align:center;font-size:14px;line-height:1;letter-spacing:.06em;padding:20px}
-.spec{margin-top:40px;border-top:1px solid var(--line)}
-.spec div{display:grid;grid-template-columns:6.5em 1fr;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.85}
-.spec dt{color:var(--sub)}
-.small{font-size:12px;line-height:1.9;color:var(--sub);margin-top:18px}
+.buy{display:block;margin-top:36px;background:var(--ink);color:#fff;text-decoration:none;text-align:center;font-size:14px;line-height:1;letter-spacing:.06em;padding:20px}
+.talk{margin-top:30px;font-size:15px;line-height:2.1}
+.talk p+p{margin-top:18px}
+.small{font-size:12px;line-height:1.9;color:var(--sub);margin-top:16px}
+.small+.small{margin-top:4px}
 .views{display:flex;gap:16px;overflow-x:auto;padding:44px 28px 4px;scroll-snap-type:x proximity;scroll-padding-inline:28px;scrollbar-width:none}
 .views::-webkit-scrollbar{display:none}
 .views img{width:min(56vw,220px);aspect-ratio:780/1412;object-fit:cover;object-position:top;flex:none;border-radius:14px;scroll-snap-align:start}
