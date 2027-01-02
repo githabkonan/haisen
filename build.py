@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CCNA のページ(index.html = kazuya89318 用)と電気工事士のページ(denko/index.html = denkoulife 用)・語学のページ(gogaku/index.html = quan171718 用)を作る。python3 build.py
+"""CCNA のページ(index.html = kazuya89318 用)と電気工事士のページ(denko/index.html = denkoulife 用)・語学のページ(gogaku/index.html = quan171718 用)・ワンライフのページ(onelife/index.html = sakuttotyokobi 用)を作る。python3 build.py
 本文は pages/。名前は App Store の実データから取る。値段の数字は出さない(konan 2026-12-30)。1本でも取れなければ何も書かずに止まる。"""
 import json, html, os, re, hashlib, urllib.request, datetime
 D = os.path.dirname(os.path.abspath(__file__)); rd = lambda p: open(f"{D}/{p}", encoding="utf-8").read()
@@ -11,6 +11,7 @@ PAGES = [
  dict(KEY="ccna", id=6808085723, out="index.html", ROOT="", OG="og.jpg", TITLE="CCNA試験対策 200-301（v2.0対応）", PH=CC, DESC="新しいCCNA（v2.0）の29項目すべてに章があるiPhoneアプリ。", ORG="このアプリの開発元のページです。Cisco Systems, Inc. とは関係ありません。CCNA は同社の登録商標です。"),
  dict(KEY="denko", id=6846133897, out="denko/index.html", ROOT="../", OG="og_denko.jpg", TITLE="電工ライフ", PH=DE, DESC="電気工事士と電気工事施工管理技士の試験対策アプリ。第二種・第一種の学科、2級・1級の第一次検定、第二種の技能が入っています。", ORG="このアプリの開発元のページです。電気技術者試験センター、建設業振興基金とは関係ありません。"),
  dict(KEY="gogaku", id=6791685174, id2=6793410091, out="gogaku/index.html", ROOT="../", OG="og_gogaku.jpg", TITLE="ひたすら英単語・韓国語脳トレーナー", PH="a", DESC="英単語を1画面1語でめくるアプリと、ハングルの読み方から始める韓国語アプリ。", ORG="このアプリの開発元のページです。"),
+ dict(KEY="onelife", id=6823197281, out="onelife/index.html", ROOT="../", OG="og_onelife.jpg", TITLE="ワンライフ：80億分の1の人生", PH="a", DESC="どこかに生まれた1人の一生を、最初から最後まで見届けるシミュレーションゲーム。", ORG="このアプリの開発元のページです。"),
 ]
 live = {r["trackId"]: r for r in json.load(urllib.request.urlopen("https://itunes.apple.com/lookup?country=jp&id=" + ",".join(str(p[k]) for p in PAGES for k in ("id", "id2") if k in p), timeout=30))["results"]}
 miss = [p["KEY"] for p in PAGES if p["id"] not in live or p.get("id2", p["id"]) not in live]
@@ -25,6 +26,6 @@ for p in PAGES:
     for k, x in v.items(): t = t.replace("{{" + k + "}}", str(x))
     assert "{{" not in t, re.findall(r"{{\w+", t)
     done.append((p["out"], t))
-for d in ("denko", "gogaku"): os.makedirs(f"{D}/{d}", exist_ok=True)
+for d in ("denko", "gogaku", "onelife"): os.makedirs(f"{D}/{d}", exist_ok=True)
 for o, t in done: open(f"{D}/{o}", "w", encoding="utf-8").write(t)
 print("OK", [o for o, _ in done])
