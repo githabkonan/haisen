@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TASK LEVELING</title>
+<meta name="description" content="毎日のやる事を自分で決めて、終わらせるたびにレベルが上がるアプリ。">
+<meta property="og:title" content="TASK LEVELING">
+<meta property="og:description" content="毎日のやる事を自分で決めて、終わらせるたびにレベルが上がるアプリ。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://githabkonan.github.io/haisen/img/og_task.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icons/task.jpg">
+<link rel="stylesheet" href="../style.css?v=adf41cd5">
+</head>
+<body>
+<header class="bar"><img src="../icons/task.jpg" width="180" height="180" alt=""><h1>TASK LEVELING</h1><a class="buy" href="https://apps.apple.com/jp/app/id6791684373?pt=128934847&amp;ct=haisen&amp;mt=8">入手</a></header>
+<main>
+<section class="talk">
+<h2>続けるのは、難しいですよね。</h2>
+<p>見に来ていただいて、ありがとうございます。ここは、毎日のやる事をゲームにするiPhoneアプリのページです。</p>
+<p>始めたのに、いつの間にかやめていた事はありますか。</p>
+<p>国の調査では、週に1日以上運動したい人は63.3%。1日30分以上の運動を週2日以上、1年以上続けている人は26.9%でした。</p>
+<p>もっと頑張った方がいい、と言いたいわけではありません。</p>
+<p>ただ、ゲームなら毎日続いた、という方は、やる事の方をゲームにしてみませんか。</p>
+<p class="note">出典: スポーツ庁「スポーツの実施状況等に関する世論調査」（令和7年度）</p>
+</section>
+<section class="goods">
+<img src="../img/t3.webp" width="780" height="1589" alt="TASK LEVELINGの画面。レベル4、今日のタスク4つのうち2つが完了">
+<div>
+<h2>皿洗いでも、経験値が入ります。</h2>
+<p>やる事は自分で決めます。筋トレ、読書、家事。終わらせるたびに経験値が入り、レベルが上がります。</p>
+<p>育つのは、筋力・体力・知力・規律・精神の5つ。やり残すと、次の日に経験値が減ります。</p>
+<a class="buy" href="https://apps.apple.com/jp/app/id6791684373?pt=128934847&amp;ct=haisen&amp;mt=8">App Storeで入手</a>
+<p class="note">買い切りです。月額も、追加の課金も、広告もありません。</p>
+</div>
+</section>
+<section class="goods">
+<img src="../img/t4.webp" width="780" height="1589" alt="レベル10に上がり、ランクがEからDになった画面">
+<div>
+<h2>E級から、S級へ。</h2>
+<p>最初は誰でもE級です。レベル10でD級、レベル70でS級。続けた分だけ上がります。</p>
+<a class="buy" href="https://apps.apple.com/jp/app/id6791684373?pt=128934847&amp;ct=haisen&amp;mt=8">TASK LEVELINGを入手</a>
+</div>
+</section>
+</main>
+
+<section class="req" id="request">
+<h2>アプリをリクエスト</h2>
+<form action="https://docs.google.com/forms/d/e/1FAIpQLScuKYQjCgAeCd-PC_7shTxRS9iTrOtz2ph2Z1EiPUkI6GjRYQ/formResponse" method="post" data-page="TASK LEVELING">
+<label for="want">ほしいアプリを教えてください。</label>
+<textarea id="want" name="entry.582426732" rows="4" maxlength="1000" required></textarea>
+<input type="hidden" name="entry.476704497" value="TASK LEVELING">
+<p class="note">開発元に直接届きます。返信はできないので、名前や連絡先は書かないでください。</p>
+<button type="submit">リクエストを送る</button>
+<p class="done" role="status"></p>
+</form>
+</section>
+<footer>
+<p>このアプリの開発元のページです。スポーツ庁とは関係ありません。</p>
+<a href="mailto:konakonan822@gmail.com">お問い合わせ</a>
+</footer>
+<script>
+/* 流入元をキャンペーン名に渡す: ?f=th(Threads)など */
+(function(){var f=(new URLSearchParams(location.search).get('f')||'').replace(/[^a-z0-9]/g,'').slice(0,8);
+if(f)document.querySelectorAll('a[href*="ct=haisen"]').forEach(function(a){a.href=a.href.replace('ct=haisen','ct=haisen_'+f)});})();
+/* アプリのリクエスト: Google フォーム(業務アカウント)へ送る。どのページ・どの媒体から来たかも付ける */
+(function(){var q=document.querySelector('.req form');if(!q)return;var b=q.querySelector('button'),d=q.querySelector('.done'),w=q.querySelector('textarea'),
+f=(new URLSearchParams(location.search).get('f')||'').replace(/[^a-z0-9]/g,'').slice(0,8);
+if(f)q.querySelector('[type=hidden]').value=q.dataset.page+' / '+f;
+q.addEventListener('submit',function(e){e.preventDefault();if(!w.value.trim()){d.textContent='ほしいアプリを書いてください。';w.focus();return}
+b.disabled=true;d.textContent='送っています。';
+fetch(q.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(q))}).then(function(){w.value='';d.textContent='送りました。ありがとうございます。'},function(){d.textContent='送れませんでした。電波の良い所で、もう一度お試しください。'}).then(function(){b.disabled=false})})})();
+</script>
+</body>
+</html>
